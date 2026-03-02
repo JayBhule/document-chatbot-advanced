@@ -1,0 +1,27 @@
+#setup
+docker run -d \
+  --name qdrant_db \
+  -p 6333:6333 \
+  -v qdrant_storage:/qdrant/storage \
+  qdrant/qdrant
+
+
+
+
+
+docker stop qdrant_db
+docker start qdrant_db
+
+
+
+
+docker rm qdrant_db
+
+# all containers:
+docker ps -a
+
+# remove container: 
+docker rm <container_id>
+
+# remove image:
+docker rmi <image_id>

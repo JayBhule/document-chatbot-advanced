@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+.env
+*.db
+node_modules/
+.next/
+storage/
+*.Zone.Identifier
+qdrant_storage/
