@@ -8,7 +8,10 @@ from app.utils.logging import get_logger
 settings = get_settings()
 logger = get_logger(__name__)
 
-BASE_STORAGE = Path("storage")
+# Resolve storage path relative to project root (backend/app/services -> project root is 3 levels up)
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+BASE_STORAGE = _PROJECT_ROOT / "storage"
+BASE_STORAGE.mkdir(parents=True, exist_ok=True)
 
 
 def _doc_dir(document_name: str) -> Path:
