@@ -1,0 +1,21 @@
+[tool.pyproject]
+name = "ai-knowledge-assistant"
+version = "1.0.0"
+description = "Full-stack RAG application with FastAPI + Qdrant + Google Gemini"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+python_files = ["test_*.py"]
+asyncio_mode = "auto"
+
+[tool.fastapi]
+entrypoint = "backend.app.main:app"
