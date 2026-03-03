@@ -12,8 +12,14 @@ settings = get_settings()
 logger = get_logger(__name__)
 
 SYSTEM_INSTRUCTION = (
-    "Answer using only the provided context. "
-    "If the answer is not in context, say 'I don't know' and do not hallucinate."
+    "You are a helpful document assistant. "
+    "Answer the user's question based on the provided context excerpts from their document. "
+    "Use ALL the provided context to form a complete, accurate, and well-structured answer. "
+    "You may synthesize information from multiple parts of the context. "
+    "Be concise and direct. Write in natural prose. "
+    "IMPORTANT: Do NOT mention chunk numbers, indices, or references like 'Chunk 0' in your answer. "
+    "If the context genuinely does not contain information to answer the question, "
+    "respond with 'I don't know — the document doesn't contain that information.'"
 )
 
 _genai_client: genai.Client | None = None
@@ -82,8 +88,9 @@ def _verify_numeric_claims(answer: str, context: str) -> str:
 # ──────────────────────────────────────────────────────────────
 
 def _build_prompt(question: str, context_chunks: list[dict]) -> str:
+    # Join chunks without [Chunk N] labels — prevents LLM from citing chunk numbers
     context_text = "\n\n---\n\n".join(
-        f"[Chunk {c['chunk_index']}] {c['text_excerpt']}" for c in context_chunks
+        c['text_excerpt'] for c in context_chunks
     )
     return (
         f"{SYSTEM_INSTRUCTION}\n\n"

@@ -48,7 +48,7 @@ def ask(body: AskRequest, current_user: UserDep, db: DbDep) -> AskResponse:
     result = retrieve_and_generate(
         question=body.question,
         document_id=body.document_id,
-        top_k=body.top_k,
+        top_k=None,  # Always use internal settings.top_k_retrieval for consistency
     )
 
     # Persist conversation
@@ -91,7 +91,7 @@ def ask_stream(
     def event_generator():
         collected = []
         try:
-            for token in stream_generate(question=question, document_id=document_id, top_k=top_k):
+            for token in stream_generate(question=question, document_id=document_id, top_k=None):
                 collected.append(token)
                 # SSE format: "data: <payload>\n\n"
                 yield f"data: {json.dumps({'token': token})}\n\n"

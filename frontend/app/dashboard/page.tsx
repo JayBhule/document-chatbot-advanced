@@ -89,7 +89,7 @@ export default function DashboardPage() {
                 <input
                     ref={fileRef}
                     type="file"
-                    accept=".txt,.md,.pdf,.docx,.csv"
+                    accept=".pdf,.docx,.doc,.xlsx,.xls,.pptx,.ppt,.csv,.txt,.md,.rtf,.epub,.html,.htm,.png,.jpg,.jpeg,.gif,.bmp,.webp,.tiff,.tif"
                     className="hidden"
                     onChange={handleUpload}
                 />

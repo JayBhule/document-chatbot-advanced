@@ -1,0 +1,40 @@
+ACME Corporation — Annual Financial Report 2024
+
+Executive Summary
+-----------------
+ACME Corporation delivered strong financial results in 2024, achieving record revenue of $52.3 million, 
+representing a 18% increase over 2023 revenues of $44.3 million. Net profit reached $8.7 million, 
+with a net profit margin of 16.6%.
+
+Revenue Breakdown
+-----------------
+- Product Sales: $31.5 million (60% of total revenue)
+- Service Contracts: $14.2 million (27% of total revenue)
+- Licensing Fees: $6.6 million (13% of total revenue)
+
+Operating Expenses
+------------------
+Total operating expenses were $38.1 million in 2024:
+- Research & Development: $12.4 million
+- Sales & Marketing: $10.8 million
+- General & Administrative: $8.5 million
+- Cost of Goods Sold: $6.4 million
+
+Balance Sheet Highlights
+------------------------
+- Total Assets: $125.7 million
+- Total Liabilities: $48.3 million
+- Shareholders Equity: $77.4 million
+- Cash and Equivalents: $22.1 million
+
+Key Performance Indicators
+---------------------------
+- Employee headcount: 347 (up from 285 in 2023)
+- Customer retention rate: 94%
+- New customer acquisition: 128 enterprise clients
+- Net Promoter Score: 72
+
+Outlook for 2025
+----------------
+Management projects revenue growth of 20-25% in 2025, targeting $62-65 million in total revenue.
+Key growth drivers include new AI product launches and expansion into European markets.

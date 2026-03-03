@@ -20,7 +20,18 @@ DbDep = Annotated[Session, Depends(get_db)]
 UserDep = Annotated[object, Depends(get_current_user)]
 
 
-ALLOWED_EXTENSIONS = {".txt", ".md", ".pdf", ".docx", ".csv"}
+ALLOWED_EXTENSIONS = {
+    # Documents
+    ".pdf", ".docx", ".doc", ".rtf", ".epub",
+    # Spreadsheets & data
+    ".xlsx", ".xls", ".csv",
+    # Presentations
+    ".pptx", ".ppt",
+    # Text / Markup
+    ".txt", ".md", ".text", ".log", ".html", ".htm", ".xml",
+    # Images (OCR via Gemini Vision)
+    ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tiff", ".tif",
+}
 
 
 @router.post("/upload", response_model=DocumentUploadResponse, status_code=status.HTTP_201_CREATED)
@@ -71,8 +82,9 @@ def upload_document(
     db.refresh(doc)
 
     # 5. Generate embeddings in batches
-    chunk_texts = [c[1] for c in chunks]
-    embeddings = get_embeddings_batch(chunk_texts)
+    # NOTE: use a different var name to avoid shadowing the imported chunk_text function
+    chunk_bodies = [body for (_, body) in chunks]
+    embeddings = get_embeddings_batch(chunk_bodies)
 
     if not embeddings:
         raise HTTPException(status_code=500, detail="Failed to generate embeddings")
@@ -87,9 +99,9 @@ def upload_document(
             "document_id": str(doc.id),
             "chunk_index": idx,
             "source": filename,
-            "text_excerpt": text[:300],  # first 300 chars of chunk
+            "text_excerpt": body,
         }
-        for (idx, text), _ in zip(chunks, embeddings)
+        for (idx, body), _ in zip(chunks, embeddings)
     ]
     upsert_vectors(settings.qdrant_collection, embeddings, payloads)
 
@@ -118,9 +130,12 @@ def get_document(document_id: int, current_user: UserDep, db: DbDep) -> Document
     preview = None
     try:
         text = storage_svc.extract_text(doc.file_path)
-        preview = text[:500]
-    except Exception:
-        pass
+        # Clean up the preview: strip leading binary-looking lines
+        lines = [l for l in text.splitlines() if l.strip() and not l.strip().startswith('%')]
+        clean = "\n".join(lines)
+        preview = clean[:2000]
+    except Exception as e:
+        preview = f"(Preview unavailable: {type(e).__name__})"
 
     return DocumentDetail(
         id=doc.id,

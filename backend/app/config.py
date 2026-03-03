@@ -29,8 +29,8 @@ class Settings(BaseSettings):
     chunk_size: int = 500
     chunk_overlap: int = 50
     embedding_batch_size: int = 16
-    top_k_retrieval: int = 8
-    top_k_rerank: int = 4
+    top_k_retrieval: int = 10
+    top_k_rerank: int = 6
     max_context_tokens: int = 3000
 
     # ── Redis (optional cache) ─────────────────────────────────

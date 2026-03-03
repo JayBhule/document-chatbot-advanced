@@ -7,6 +7,7 @@ from qdrant_client.models import (
     Filter,
     FieldCondition,
     MatchValue,
+    PayloadSchemaType,
 )
 from app.config import get_settings
 from app.utils.logging import get_logger
@@ -33,13 +34,28 @@ def is_healthy() -> bool:
         return False
 
 
+def _ensure_payload_index(client: QdrantClient, collection_name: str) -> None:
+    """
+    Create a keyword payload index on 'document_id' if it doesn't already exist.
+    This is REQUIRED for filter-based deletion to reliably work in Qdrant.
+    Without an index, delete() with FieldCondition may silently miss points.
+    """
+    try:
+        client.create_payload_index(
+            collection_name=collection_name,
+            field_name="document_id",
+            field_schema=PayloadSchemaType.KEYWORD,
+        )
+        logger.info(f"Payload index on 'document_id' ensured for '{collection_name}'")
+    except Exception as e:
+        # Index already exists — that's fine
+        logger.debug(f"Payload index already exists or not needed: {e}")
+
+
 def ensure_collection(collection_name: str, vector_size: int) -> None:
     """
-    Create the Qdrant collection if it does not exist.
-
-    Args:
-        collection_name: Name of the collection (e.g., "documents").
-        vector_size: Dimension of the embedding vectors.
+    Create the Qdrant collection if it does not exist, and ensure the
+    'document_id' payload index exists (required for reliable filter deletion).
     """
     client = get_qdrant_client()
     existing = {c.name for c in client.get_collections().collections}
@@ -51,6 +67,9 @@ def ensure_collection(collection_name: str, vector_size: int) -> None:
         logger.info(f"Created Qdrant collection '{collection_name}' (dim={vector_size})")
     else:
         logger.debug(f"Qdrant collection '{collection_name}' already exists")
+
+    # Always ensure the payload index exists (idempotent)
+    _ensure_payload_index(client, collection_name)
 
 
 def upsert_vectors(
